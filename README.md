@@ -12,5 +12,8 @@ You will need to install:
 - cava
 - hyprlauncher
 - all other apps in hyprland.lua for the keybinds to work
-
+- kitty
   
+Put kitty.conf inside .config/kitty
+Put hyprland.lua inside .config/hypr
+Put the eww folder inside .config
