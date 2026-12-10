@@ -1,0 +1,134 @@
+
+; ==========================================
+; PURPLE SYNTHWAVE BAR
+; ==========================================
+
+; CLOCK AND DATE
+(defpoll clock :interval "1s"
+    "date +'%H:%M:%S'")
+
+(defpoll today :interval "60s"
+    "date +'%a, %d %b %Y'")
+
+; AUDIO VOLUME
+(defpoll volume :interval "2s"
+    "wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf \"%d%%\", $2 * 100}'")
+
+; LIVE CAVA VISUALIZER
+(deflisten audio_bars
+    :initial "(box :class \"audio-visualizer\" :orientation \"h\" :height 34)"
+    "$HOME/.config/eww/cava-bars.sh")
+
+
+; ==========================================
+; WORKSPACES
+; ==========================================
+
+(defwidget workspaces []
+    (box :class "workspaces"
+         :orientation "h"
+         :spacing 5
+
+        (button :class "workspace"
+                :onclick "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 1 }))'"
+            (label :text "1"))
+
+        (button :class "workspace"
+                :onclick "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 2 }))'"
+            (label :text "2"))
+
+        (button :class "workspace"
+                :onclick "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 3 }))'"
+            (label :text "3"))
+
+        (button :class "workspace"
+                :onclick "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 4 }))'"
+            (label :text "4"))
+
+        (button :class "workspace"
+                :onclick "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 5 }))'"
+            (label :text "5"))
+    )
+)
+
+
+; ==========================================
+; SYSTEM INFORMATION
+; ==========================================
+
+(defwidget system-info []
+    (box :class "system-info"
+         :orientation "h"
+         :spacing 14
+
+        (label :text { "󰻠 CPU " + round(EWW_CPU.avg, 0) + "%" })
+        (label :text { "󰘚 RAM " + round(EWW_RAM.used_mem_perc, 0) + "%" })
+        (label :text "󰕾")
+        (label :text volume)
+    )
+)
+
+
+; ==========================================
+; MAIN BAR
+; ==========================================
+
+(defwidget bar []
+    (centerbox :class "bar"
+        :orientation "h"
+
+        ; LEFT
+        (box :class "left"
+             :orientation "h"
+             :spacing 12
+
+            (label :class "brand"
+                   :text "✦ L U C K Y")
+
+            (workspaces)
+        )
+
+        ; CENTER
+        (box :class "center"
+             :orientation "h"
+             :spacing 12
+
+            (label :class "clock"
+                   :text clock)
+
+            (label :class "date"
+                   :text today)
+        )
+
+        ; RIGHT
+        (box :class "right"
+             :orientation "h"
+             :spacing 14
+             :halign "end"
+             :valign "center"
+
+            (literal :content audio_bars)
+
+            (system-info)
+        )
+    )
+)
+
+
+; ==========================================
+; WINDOW
+; ==========================================
+
+(defwindow bar
+    :monitor 0
+    :geometry (geometry
+        :x "2%"
+        :y "8px"
+        :width "96%"
+        :height "48px"
+        :anchor "top center"
+    )
+    :exclusive true
+    :stacking "fg"
+    (bar)
+)

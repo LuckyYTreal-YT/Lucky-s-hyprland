@@ -1,0 +1,115 @@
+
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
+}
+
+/* ==========================================
+   MAIN PANEL
+   ========================================== */
+
+.bar {
+    background-color: rgba(18, 10, 34, 0.96);
+    color: #eee3ff;
+    border: 1px solid #663cc6;
+    border-radius: 18px;
+    padding: 5px 18px;
+}
+
+/* ==========================================
+   LEFT SIDE
+   ========================================== */
+
+.left {
+    color: #c9a7ff;
+}
+
+.brand {
+    color: #b98aff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   WORKSPACES
+   ========================================== */
+
+.workspaces {
+    background-color: #241438;
+    border-radius: 12px;
+    padding: 4px 7px;
+}
+
+.workspace {
+    color: #9c7bc7;
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-weight: bold;
+}
+
+.workspace:hover {
+    background-color: #663cc6;
+    color: #ffffff;
+}
+
+/* ==========================================
+   CENTER
+   ========================================== */
+
+.center {
+    background-color: #241438;
+    border: 1px solid #49306b;
+    border-radius: 12px;
+    padding: 5px 14px;
+}
+
+.clock {
+    color: #d7b4ff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.date {
+    color: #a98acb;
+    font-size: 11px;
+}
+
+/* ==========================================
+   RIGHT SIDE
+   ========================================== */
+
+.right {
+    color: #c9a7ff;
+}
+
+.system-info {
+    background-color: #241438;
+    border: 1px solid #49306b;
+    border-radius: 12px;
+    padding: 6px 12px;
+}
+
+.system-info label {
+    color: #d1b3ff;
+}
+
+.system-info label:hover {
+    color: #ffffff;
+}
+
+/* ==========================================
+   AUDIO VISUALIZER
+   ========================================== */
+
+.audio-visualizer {
+    min-height: 34px;
+    min-width: 165px;
+}
+
+.audio-bar {
+    background-color: #8455EB;
+    min-width: 4px;
+    border-radius: 0px;
+}
